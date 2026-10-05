@@ -1,42 +1,48 @@
 // Phone app logic: read GPS, pack the 16-byte frame (phone/frame.js), send it to the gateway.
+// Old-browser safe (no async/await, optional catch, padStart): spare phones without
+// internet never update Chrome.
 
-const FIELDS = ["injury", "mobility", "people", "hazard", "needs"];
-const DEMO_LOCATION = { lat: 30.4165, lon: 77.968 };   // fallback if GPS is unavailable
-let codebook = null;
+var FIELDS = ["injury", "mobility", "people", "hazard", "needs"];
+var DEMO_LOCATION = { lat: 30.4165, lon: 77.968 };   // fallback if GPS is unavailable
+var codebook = null;
 
-const $ = (id) => document.getElementById(id);
+function $(id) { return document.getElementById(id); }
+
+function showError(text) {
+  $("result").innerHTML = '<span class="err"></span>';
+  $("result").firstChild.textContent = text;
+}
 
 // Each phone needs a stable device id (0-1023) and a message counter (0-255).
 function stored(key, makeDefault) {
   try {
-    let v = localStorage.getItem(key);
+    var v = localStorage.getItem(key);
     if (v === null) { v = String(makeDefault()); localStorage.setItem(key, v); }
     return Number(v);
-  } catch { return makeDefault(); }
+  } catch (e) { return makeDefault(); }
 }
-const deviceId = stored("dm-device", () => Math.floor(Math.random() * 1024));
+var deviceId = stored("dm-device", function () { return Math.floor(Math.random() * 1024); });
 function nextSeq() {
-  const seq = (stored("dm-seq", () => 0) + 1) % 256;
-  try { localStorage.setItem("dm-seq", String(seq)); } catch {}
+  var seq = (stored("dm-seq", function () { return 0; }) + 1) % 256;
+  try { localStorage.setItem("dm-seq", String(seq)); } catch (e) {}
   return seq;
 }
 
 function fillSelect(id, labels) {
-  const sel = $(id);
-  labels.forEach((label, code) => sel.add(new Option(label, code)));
+  var sel = $(id);
+  for (var code = 0; code < labels.length; code++) sel.add(new Option(labels[code], code));
 }
 
 function currentChoice() {
-  const msg = {};
-  for (const f of FIELDS) msg[f] = Number($(f).value);
+  var msg = {};
+  for (var i = 0; i < FIELDS.length; i++) msg[FIELDS[i]] = Number($(FIELDS[i]).value);
   return msg;
 }
 
 function updatePreview() {
-  const { injury, mobility } = currentChoice();
-  const { priority } = triage(injury, mobility, codebook.injury_priority);
-  const label = codebook.priority[priority];
-  $("preview").innerHTML = `This report will be sent as <span class="tag ${label}">${label}</span>`;
+  var c = currentChoice();
+  var label = codebook.priority[triage(c.injury, c.mobility, codebook.injury_priority).priority];
+  $("preview").innerHTML = 'This report will be sent as <span class="tag ' + label + '">' + label + "</span>";
 }
 
 function getLocation() {
@@ -47,72 +53,82 @@ function getLocation() {
     return;
   }
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
+    function (pos) {
       $("lat").value = pos.coords.latitude.toFixed(6);
       $("lon").value = pos.coords.longitude.toFixed(6);
-      $("gps").textContent = `GPS fix, accurate to about ${Math.round(pos.coords.accuracy)} m.`;
+      $("gps").textContent = "GPS fix, accurate to about " + Math.round(pos.coords.accuracy) + " m.";
     },
-    (err) => { $("gps").textContent = `GPS failed (${err.message}) - using demo location (editable).`; },
-    { enableHighAccuracy: true, timeout: 15000 },
+    function (err) { $("gps").textContent = "GPS failed (" + err.message + ") - using demo location (editable)."; },
+    { enableHighAccuracy: true, timeout: 15000 }
   );
 }
 
-async function send() {
-  const msg = currentChoice();
-  const { priority, confidence } = triage(msg.injury, msg.mobility, codebook.injury_priority);
-  const now = new Date();
-  Object.assign(msg, {
-    device: deviceId,
-    seq: nextSeq(),
-    hops: 0,
-    priority,
-    confidence,
-    time: now.getUTCHours() * 60 + now.getUTCMinutes(),
-    lat: Number($("lat").value),
-    lon: Number($("lon").value),
-  });
+function toHex(frame) {
+  var parts = [];
+  for (var i = 0; i < frame.length; i++) parts.push(("0" + frame[i].toString(16)).slice(-2));
+  return parts.join(" ");
+}
 
-  let frame;
+function send() {
+  var msg = currentChoice();
+  var t = triage(msg.injury, msg.mobility, codebook.injury_priority);
+  var now = new Date();
+  msg.device = deviceId;
+  msg.seq = nextSeq();
+  msg.hops = 0;
+  msg.priority = t.priority;
+  msg.confidence = t.confidence;
+  msg.time = now.getUTCHours() * 60 + now.getUTCMinutes();
+  msg.lat = Number($("lat").value);
+  msg.lon = Number($("lon").value);
+
+  var frame;
   try {
     frame = encodeFrame(msg);
   } catch (e) {
-    $("result").innerHTML = `<span class="err">Could not build frame: ${e.message}</span>`;
+    showError("Could not build frame: " + e.message);
     return;
   }
-  const hex = Array.from(frame, (b) => b.toString(16).padStart(2, "0")).join(" ");
+  var hex = toHex(frame);
 
   $("send").disabled = true;
-  try {
-    const res = await fetch("/frame", {
-      method: "POST",
-      headers: { "Content-Type": "application/octet-stream" },
-      body: frame,
+  fetch("/frame", {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream" },
+    body: frame
+  }).then(function (res) {
+    return res.json().then(function (body) {
+      var status = res.ok
+        ? '<span class="ok">Delivered' + (body.duplicate ? " (duplicate ignored)" : "") + ".</span>"
+        : '<span class="err">Rejected: ' + body.detail + "</span>";
+      $("result").innerHTML = status + "<br>" + frame.length + " bytes sent (device " + deviceId +
+        ", seq " + msg.seq + '):<br><span class="hex">' + hex + "</span>";
     });
-    const body = await res.json();
-    const status = res.ok
-      ? `<span class="ok">Delivered${body.duplicate ? " (duplicate ignored)" : ""}.</span>`
-      : `<span class="err">Rejected: ${body.detail}</span>`;
-    $("result").innerHTML = `${status}<br>${frame.length} bytes sent (device ${deviceId}, seq ${msg.seq}):<br><span class="hex">${hex}</span>`;
-  } catch (e) {
-    $("result").innerHTML = `<span class="err">Gateway unreachable - is the phone on the laptop's hotspot?</span>`;
-  } finally {
+  }).catch(function () {
+    showError("Gateway unreachable - is the phone on the laptop's hotspot?");
+  }).then(function () {
     $("send").disabled = false;
-  }
+  });
 }
 
-async function init() {
-  try {
-    codebook = await (await fetch("/codebook")).json();
-  } catch {
-    $("preview").textContent = "Cannot reach the gateway.";
+function init() {
+  if (!window.fetch || !window.Uint8Array) {
+    $("preview").textContent = "This browser is too old. Update Chrome or use another phone.";
     return;
   }
-  for (const f of FIELDS) fillSelect(f, codebook[f]);
-  FIELDS.forEach((f) => $(f).addEventListener("change", updatePreview));
-  $("send").addEventListener("click", send);
-  $("send").disabled = false;
-  updatePreview();
-  getLocation();
+  fetch("/codebook").then(function (res) { return res.json(); }).then(function (cb) {
+    codebook = cb;
+    for (var i = 0; i < FIELDS.length; i++) {
+      fillSelect(FIELDS[i], codebook[FIELDS[i]]);
+      $(FIELDS[i]).addEventListener("change", updatePreview);
+    }
+    $("send").addEventListener("click", send);
+    $("send").disabled = false;
+    updatePreview();
+    getLocation();
+  }).catch(function () {
+    $("preview").textContent = "Cannot reach the gateway.";
+  });
 }
 
 init();

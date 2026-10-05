@@ -1,49 +1,54 @@
 // Phone-side encoder: the same 16-byte packing as protocol/frame.py, in JavaScript.
 // LAYOUT and the CRC must match Python exactly; tests/test_js_matches_python.py checks this.
+//
+// Written for old browsers on purpose: phones without internet never update Chrome,
+// so this avoids BigInt, the ** operator and object spread. Bits are written one at a
+// time straight into the byte array instead of building one 112-bit number.
 
-const LAYOUT = [
+var LAYOUT = [
   ["version", 2], ["device", 10], ["seq", 8], ["hops", 4],
   ["priority", 2], ["confidence", 4], ["injury", 4], ["mobility", 2],
   ["people", 3], ["hazard", 3], ["needs", 3], ["time", 11],
-  ["lat", 24], ["lon", 25], ["reserved", 7],
+  ["lat", 24], ["lon", 25], ["reserved", 7]
 ];
-const DATA_BYTES = 14;
+var DATA_BYTES = 14;
 
 // CRC-16/CCITT-FALSE, same as protocol/crc.py
-function crc16(bytes) {
-  let crc = 0xffff;
-  for (const b of bytes) {
-    crc ^= b << 8;
-    for (let i = 0; i < 8; i++) {
+function crc16(bytes, length) {
+  var crc = 0xffff;
+  for (var i = 0; i < length; i++) {
+    crc ^= bytes[i] << 8;
+    for (var k = 0; k < 8; k++) {
       crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
     }
   }
   return crc;
 }
 
-const latToSteps = (lat) => Math.round(((lat + 90) / 180) * (2 ** 24 - 1));
-const lonToSteps = (lon) => Math.round(((lon + 180) / 360) * (2 ** 25 - 1));
+function latToSteps(lat) { return Math.round(((lat + 90) / 180) * (Math.pow(2, 24) - 1)); }
+function lonToSteps(lon) { return Math.round(((lon + 180) / 360) * (Math.pow(2, 25) - 1)); }
 
 // msg has lat/lon in degrees; returns a 16-byte Uint8Array.
-// BigInt because 112 bits is far more than a normal JS number can hold exactly (53 bits).
 function encodeFrame(msg) {
-  const fields = { version: 0, reserved: 0, ...msg,
-                   lat: latToSteps(msg.lat), lon: lonToSteps(msg.lon) };
-  let value = 0n;
-  for (const [name, width] of LAYOUT) {
-    const number = BigInt(fields[name]);
-    if (number < 0n || number >= 1n << BigInt(width)) {
-      throw new Error(`${name}=${number} does not fit in ${width} bits`);
-    }
-    value = (value << BigInt(width)) | number;
-  }
+  var fields = { version: 0, reserved: 0 };
+  for (var key in msg) fields[key] = msg[key];
+  fields.lat = latToSteps(msg.lat);
+  fields.lon = lonToSteps(msg.lon);
 
-  const frame = new Uint8Array(DATA_BYTES + 2);
-  for (let i = DATA_BYTES - 1; i >= 0; i--) {   // lowest byte goes last (big-endian)
-    frame[i] = Number(value & 0xffn);
-    value >>= 8n;
+  var frame = new Uint8Array(DATA_BYTES + 2);
+  var pos = 0;                                   // next bit to write, 0 = top bit of byte 0
+  for (var f = 0; f < LAYOUT.length; f++) {
+    var name = LAYOUT[f][0], width = LAYOUT[f][1];
+    var number = fields[name];
+    if (typeof number !== "number" || number % 1 !== 0 || number < 0 || number >= Math.pow(2, width)) {
+      throw new Error(name + "=" + number + " does not fit in " + width + " bits");
+    }
+    for (var bit = width - 1; bit >= 0; bit--) {  // most significant bit first
+      if (Math.floor(number / Math.pow(2, bit)) % 2) frame[pos >> 3] |= 0x80 >> (pos & 7);
+      pos++;
+    }
   }
-  const crc = crc16(frame.subarray(0, DATA_BYTES));
+  var crc = crc16(frame, DATA_BYTES);
   frame[DATA_BYTES] = crc >> 8;
   frame[DATA_BYTES + 1] = crc & 0xff;
   return frame;
@@ -51,9 +56,9 @@ function encodeFrame(msg) {
 
 // Same rule as protocol/triage.py; base priorities come from the gateway's codebook.
 function triage(injury, mobility, injuryPriorities) {
-  let priority = injuryPriorities[injury];
+  var priority = injuryPriorities[injury];
   if (mobility === 2) priority = Math.max(0, priority - 1);
-  return { priority, confidence: 15 };
+  return { priority: priority, confidence: 15 };
 }
 
-if (typeof module !== "undefined") module.exports = { encodeFrame, crc16, triage, LAYOUT };
+if (typeof module !== "undefined") module.exports = { encodeFrame: encodeFrame, crc16: crc16, triage: triage, LAYOUT: LAYOUT };
