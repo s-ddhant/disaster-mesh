@@ -1,8 +1,3 @@
-"""The phone (JavaScript) and the gateway (Python) must produce identical bytes.
-
-Runs phone/frame.js under Node.js; skipped if Node is not installed.
-"""
-
 import json
 import random
 import shutil

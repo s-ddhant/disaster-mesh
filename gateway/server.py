@@ -1,9 +1,3 @@
-"""FastAPI server: receives frames from the phones, decodes them, serves the dashboard and victims.geojson.
-
-Run from the project folder (see README):
-    uvicorn gateway.server:app --host 0.0.0.0 --port 8443 --ssl-keyfile certs/key.pem --ssl-certfile certs/cert.pem
-"""
-
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -22,13 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent
 app = FastAPI(title="Disaster Mesh Gateway")
 store = Store()
 
-# Lets God's Eye View (another port) read victims.geojson from the browser.
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
 
 
 @app.post("/frame")
 async def receive_frame(request: Request):
-    """A phone sends exactly 16 raw bytes. Nothing else crosses the 'radio'."""
     frame = await request.body()
     try:
         fields = decode(frame)
@@ -40,7 +32,6 @@ async def receive_frame(request: Request):
 
 @app.get("/codebook")
 def codebook():
-    """The phone builds its dropdowns from this, so the lists live only in protocol/codebook.py."""
     return {
         "injury": [label for label, _ in cb.INJURY],
         "injury_priority": [priority for _, priority in cb.INJURY],
@@ -60,7 +51,6 @@ def messages():
 
 @app.get("/victims.geojson")
 def victims_geojson():
-    """One map point per message, for God's Eye View or any map tool."""
     return {
         "type": "FeatureCollection",
         "features": [
@@ -84,5 +74,4 @@ def dashboard():
     return FileResponse(ROOT / "gateway" / "dashboard.html")
 
 
-# The phone app is served last so the routes above take precedence.
 app.mount("/", StaticFiles(directory=ROOT / "phone", html=True), name="phone")

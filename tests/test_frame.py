@@ -1,5 +1,3 @@
-"""Round-trip tests: decode(encode(x)) == x for many inputs; corrupted frames are rejected."""
-
 import random
 
 import pytest
@@ -30,7 +28,7 @@ def random_message(rng):
 def assert_same(decoded, original):
     for name, value in original.items():
         if name in ("lat", "lon"):
-            assert abs(decoded[name] - value) * METRES_PER_DEGREE < 2, name   # within 2 m
+            assert abs(decoded[name] - value) * METRES_PER_DEGREE < 2, name
         else:
             assert decoded[name] == value, name
 
@@ -70,7 +68,7 @@ def test_wrong_length_rejected():
 
 def test_value_too_big_for_its_field_rejected():
     with pytest.raises(ValueError):
-        encode({**SAMPLE, "injury": 16})      # 16 needs 5 bits; injury has 4
+        encode({**SAMPLE, "injury": 16})
 
 
 def test_relay_bumps_hops_and_keeps_frame_valid():
@@ -82,17 +80,17 @@ def test_relay_bumps_hops_and_keeps_frame_valid():
 
 
 def test_triage_rule():
-    assert triage(injury=2, mobility=0)[0] == 0    # heavy bleeding -> RED
-    assert triage(injury=9, mobility=0)[0] == 1    # broken bone -> YELLOW
-    assert triage(injury=9, mobility=2)[0] == 0    # broken bone + cannot move -> RED
-    assert triage(injury=14, mobility=2)[0] == 1   # minor + cannot move -> YELLOW
+    assert triage(injury=2, mobility=0)[0] == 0
+    assert triage(injury=9, mobility=0)[0] == 1
+    assert triage(injury=9, mobility=2)[0] == 0
+    assert triage(injury=14, mobility=2)[0] == 1
 
 
 def test_store_drops_duplicates_even_via_another_route():
     store = Store()
     frame = encode(SAMPLE)
     assert store.add(decode(frame), frame, now=0)
-    relayed = bump_hops(frame)                      # same message, arrived with 1 hop
+    relayed = bump_hops(frame)
     assert not store.add(decode(relayed), relayed, now=5)
 
 

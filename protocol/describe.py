@@ -1,9 +1,3 @@
-"""Reconstruction (FR11): turn decoded fields into a readable brief for rescuers.
-
-A fixed template, not generated text: it can only state what is in the frame,
-so it can never invent a detail the victim did not send (NFR6).
-"""
-
 from protocol.codebook import HAZARD, INJURY, MOBILITY, NEEDS, PEOPLE, PRIORITY
 
 

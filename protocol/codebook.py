@@ -1,13 +1,6 @@
-"""Codebooks: the code number -> meaning lists (injury, mobility, people, hazard, needs, priority).
-
-The single source of truth. Encoder, decoder and dashboard all read from here.
-A list index IS the code that travels in the frame: INJURY[2] == "Heavy bleeding".
-"""
-
 RED, YELLOW, GREEN = 0, 1, 2
 PRIORITY = ["RED", "YELLOW", "GREEN", "RESERVED"]
 
-# (label, base priority) - frozen 2026-09-30, see wire spec
 INJURY = [
     ("Not injured / not stated", GREEN),
     ("Not breathing properly / choking on dust", RED),

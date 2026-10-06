@@ -1,9 +1,5 @@
-// Phone app logic: read GPS, pack the 16-byte frame (phone/frame.js), send it to the gateway.
-// Old-browser safe (no async/await, optional catch, padStart): spare phones without
-// internet never update Chrome.
-
 var FIELDS = ["injury", "mobility", "people", "hazard", "needs"];
-var DEMO_LOCATION = { lat: 30.4165, lon: 77.968 };   // fallback if GPS is unavailable
+var DEMO_LOCATION = { lat: 30.4165, lon: 77.968 };
 var codebook = null;
 
 function $(id) { return document.getElementById(id); }
@@ -13,7 +9,6 @@ function showError(text) {
   $("result").firstChild.textContent = text;
 }
 
-// Each phone needs a stable device id (0-1023) and a message counter (0-255).
 function stored(key, makeDefault) {
   try {
     var v = localStorage.getItem(key);

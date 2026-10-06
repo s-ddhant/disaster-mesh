@@ -1,12 +1,3 @@
-"""Create a self-signed HTTPS certificate for the gateway (certs/cert.pem + certs/key.pem).
-
-Why: Chrome only gives a page GPS access over HTTPS. The phones load the app from
-the laptop, so the laptop must speak HTTPS. Self-signed means each phone shows a
-warning once ("Advanced -> Proceed"); fine for a demo, not for real deployment.
-
-Run once from the project folder:  python gateway/make_cert.py
-"""
-
 import datetime
 import ipaddress
 import socket
@@ -18,7 +9,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
 CERTS = Path(__file__).resolve().parent.parent / "certs"
-HOTSPOT_IP = "192.168.137.1"     # Windows Mobile Hotspot's default address for the laptop
+HOTSPOT_IP = "192.168.137.1"
 
 
 def laptop_ips() -> set[str]:
