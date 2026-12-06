@@ -1,0 +1,631 @@
+{
+  "free_text_bytes": 105,
+  "airtime_frame_ms": 370.7,
+  "airtime_free_text_ms": 1067.0,
+  "airtime_reduction": 2.88,
+  "airtime_free_text_with_location_ms": 1312.8,
+  "airtime_reduction_with_location": 3.54,
+  "airtime_reduction_vs_200B": 4.98,
+  "gate2_airtime": [
+    {
+      "case": "SF7, 23 B",
+      "published_ms": 61.7,
+      "ours_ms": 61.7,
+      "error_pct": 0.01,
+      "source": "The Things Network airtime calculator"
+    },
+    {
+      "case": "SF7, 10 B",
+      "published_ms": 41.0,
+      "ours_ms": 41.2,
+      "error_pct": 0.53,
+      "source": "Mobilefish LoRa tutorial (Semtech formula)"
+    },
+    {
+      "case": "SF12, 10 B",
+      "published_ms": 991.0,
+      "ours_ms": 991.2,
+      "error_pct": 0.02,
+      "source": "Mobilefish LoRa tutorial (Semtech formula)"
+    }
+  ],
+  "gate2_aloha": [
+    {
+      "G": 0.05,
+      "theory": 0.9048,
+      "sim_no_capture": 0.9065,
+      "sim_capture": 0.9205
+    },
+    {
+      "G": 0.1,
+      "theory": 0.8187,
+      "sim_no_capture": 0.816,
+      "sim_capture": 0.8416
+    },
+    {
+      "G": 0.2,
+      "theory": 0.6703,
+      "sim_no_capture": 0.6761,
+      "sim_capture": 0.7219
+    },
+    {
+      "G": 0.3,
+      "theory": 0.5488,
+      "sim_no_capture": 0.5461,
+      "sim_capture": 0.6087
+    },
+    {
+      "G": 0.5,
+      "theory": 0.3679,
+      "sim_no_capture": 0.3687,
+      "sim_capture": 0.4523
+    },
+    {
+      "G": 0.75,
+      "theory": 0.2231,
+      "sim_no_capture": 0.2291,
+      "sim_capture": 0.3243
+    },
+    {
+      "G": 1.0,
+      "theory": 0.1353,
+      "sim_no_capture": 0.1433,
+      "sim_capture": 0.2423
+    }
+  ],
+  "gate2_aloha_max_abs_error": 0.008,
+  "scale": [
+    {
+      "n": 10,
+      "seed": 1,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 0.3706879999999728,
+      "GREEN_p50_s": 0.3706879999999728,
+      "RED_p95_s": 0.3706879999999728,
+      "max_hops": 1,
+      "worst_duty": 0.00034360888888888884,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 11,
+        "ACK": 10,
+        "ADV": 10,
+        "QUERY": 0
+      },
+      "airtime_s": {
+        "DATA": 4.08,
+        "ACK": 2.48,
+        "ADV": 2.48,
+        "QUERY": 0.0
+      }
+    },
+    {
+      "n": 10,
+      "seed": 2,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 9.840987115701864,
+      "GREEN_p50_s": 0.3706879999999728,
+      "RED_p95_s": 9.840987115701864,
+      "max_hops": 3,
+      "worst_duty": 0.0005495466666666666,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 14,
+        "ACK": 13,
+        "ADV": 10,
+        "QUERY": 0
+      },
+      "airtime_s": {
+        "DATA": 5.19,
+        "ACK": 3.22,
+        "ADV": 2.48,
+        "QUERY": 0.0
+      }
+    },
+    {
+      "n": 10,
+      "seed": 3,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 0.3706879999999728,
+      "GREEN_p50_s": 5.289000713706628,
+      "RED_p95_s": 0.3706879999999728,
+      "max_hops": 2,
+      "worst_duty": 0.0005154133333333333,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 12,
+        "ACK": 11,
+        "ADV": 10,
+        "QUERY": 0
+      },
+      "airtime_s": {
+        "DATA": 4.45,
+        "ACK": 2.73,
+        "ADV": 2.48,
+        "QUERY": 0.0
+      }
+    },
+    {
+      "n": 25,
+      "seed": 1,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 0.9891840000000229,
+      "GREEN_p50_s": 0.6799359999999979,
+      "RED_p95_s": 7.080549438661592,
+      "max_hops": 3,
+      "worst_duty": 0.0010996622222222221,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 51,
+        "ACK": 46,
+        "ADV": 25,
+        "QUERY": 0
+      },
+      "airtime_s": {
+        "DATA": 18.91,
+        "ACK": 11.4,
+        "ADV": 6.2,
+        "QUERY": 0.0
+      }
+    },
+    {
+      "n": 25,
+      "seed": 2,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 6.970710955256891,
+      "GREEN_p50_s": 0.9891840000000229,
+      "RED_p95_s": 32.00316889654505,
+      "max_hops": 3,
+      "worst_duty": 0.0014774044444444447,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 54,
+        "ACK": 48,
+        "ADV": 25,
+        "QUERY": 0
+      },
+      "airtime_s": {
+        "DATA": 20.02,
+        "ACK": 11.89,
+        "ADV": 6.2,
+        "QUERY": 0.0
+      }
+    },
+    {
+      "n": 25,
+      "seed": 3,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 0.9891839999999661,
+      "GREEN_p50_s": 2.5354240000001482,
+      "RED_p95_s": 40.0410625898048,
+      "max_hops": 4,
+      "worst_duty": 0.003331413333333333,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 104,
+        "ACK": 77,
+        "ADV": 40,
+        "QUERY": 17
+      },
+      "airtime_s": {
+        "DATA": 38.55,
+        "ACK": 19.08,
+        "ADV": 9.91,
+        "QUERY": 3.52
+      }
+    },
+    {
+      "n": 50,
+      "seed": 1,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 1.607680000000073,
+      "GREEN_p50_s": 2.226176000000123,
+      "RED_p95_s": 25.187859159864395,
+      "max_hops": 4,
+      "worst_duty": 0.004499342222222219,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 199,
+        "ACK": 169,
+        "ADV": 64,
+        "QUERY": 19
+      },
+      "airtime_s": {
+        "DATA": 73.77,
+        "ACK": 41.88,
+        "ADV": 15.86,
+        "QUERY": 3.93
+      }
+    },
+    {
+      "n": 50,
+      "seed": 2,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 2.8446720000001733,
+      "GREEN_p50_s": 2.226176000000123,
+      "RED_p95_s": 17.82807615750233,
+      "max_hops": 4,
+      "worst_duty": 0.004053333333333331,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 201,
+        "ACK": 177,
+        "ADV": 83,
+        "QUERY": 14
+      },
+      "airtime_s": {
+        "DATA": 74.51,
+        "ACK": 43.86,
+        "ADV": 20.57,
+        "QUERY": 2.9
+      }
+    },
+    {
+      "n": 50,
+      "seed": 3,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 1.607680000000073,
+      "GREEN_p50_s": 1.607680000000073,
+      "RED_p95_s": 11.666442267940777,
+      "max_hops": 5,
+      "worst_duty": 0.0028865422222222213,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 182,
+        "ACK": 160,
+        "ADV": 57,
+        "QUERY": 1
+      },
+      "airtime_s": {
+        "DATA": 67.47,
+        "ACK": 39.65,
+        "ADV": 14.13,
+        "QUERY": 0.21
+      }
+    },
+    {
+      "n": 100,
+      "seed": 1,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 10.728695538935995,
+      "GREEN_p50_s": 11.04694278093666,
+      "RED_p95_s": 67.37611035017932,
+      "max_hops": 6,
+      "worst_duty": 0.0054971733333333325,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 630,
+        "ACK": 499,
+        "ADV": 278,
+        "QUERY": 51
+      },
+      "airtime_s": {
+        "DATA": 233.53,
+        "ACK": 123.66,
+        "ADV": 68.89,
+        "QUERY": 10.55
+      }
+    },
+    {
+      "n": 100,
+      "seed": 2,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 3.1539200000001983,
+      "GREEN_p50_s": 3.4631680000002234,
+      "RED_p95_s": 26.157659076488244,
+      "max_hops": 8,
+      "worst_duty": 0.007078684444444442,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 567,
+        "ACK": 468,
+        "ADV": 116,
+        "QUERY": 7
+      },
+      "airtime_s": {
+        "DATA": 210.18,
+        "ACK": 115.97,
+        "ADV": 28.75,
+        "QUERY": 1.45
+      }
+    },
+    {
+      "n": 100,
+      "seed": 3,
+      "delivery_ratio": 1.0,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 1.0,
+      "RED_p50_s": 2.8446719999997185,
+      "GREEN_p50_s": 2.8446720000001733,
+      "RED_p95_s": 35.476020202307645,
+      "max_hops": 6,
+      "worst_duty": 0.00824718222222222,
+      "vanished": 0,
+      "dropped": 0,
+      "tx": {
+        "DATA": 538,
+        "ACK": 460,
+        "ADV": 230,
+        "QUERY": 30
+      },
+      "airtime_s": {
+        "DATA": 199.43,
+        "ACK": 113.99,
+        "ADV": 57.0,
+        "QUERY": 6.21
+      }
+    },
+    {
+      "n": 200,
+      "seed": 1,
+      "delivery_ratio": 0.9597989949748744,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 0.9615384615384616,
+      "GREEN_delivery": 0.9230769230769231,
+      "RED_p50_s": 108.5016531837042,
+      "GREEN_p50_s": 754.5666619156814,
+      "RED_p95_s": 466.85584620713223,
+      "max_hops": 12,
+      "worst_duty": 0.009884444444444444,
+      "vanished": 7,
+      "dropped": 1,
+      "tx": {
+        "DATA": 1967,
+        "ACK": 1542,
+        "ADV": 1060,
+        "QUERY": 140
+      },
+      "airtime_s": {
+        "DATA": 729.14,
+        "ACK": 382.12,
+        "ADV": 262.68,
+        "QUERY": 28.96
+      }
+    },
+    {
+      "n": 200,
+      "seed": 2,
+      "delivery_ratio": 0.9949748743718593,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 0.9836065573770492,
+      "RED_p50_s": 73.14709152058867,
+      "GREEN_p50_s": 29.581945590141004,
+      "RED_p95_s": 639.0076796331562,
+      "max_hops": 9,
+      "worst_duty": 0.009832106666666658,
+      "vanished": 1,
+      "dropped": 0,
+      "tx": {
+        "DATA": 1799,
+        "ACK": 1441,
+        "ADV": 742,
+        "QUERY": 107
+      },
+      "airtime_s": {
+        "DATA": 666.87,
+        "ACK": 357.09,
+        "ADV": 183.87,
+        "QUERY": 22.13
+      }
+    },
+    {
+      "n": 200,
+      "seed": 3,
+      "delivery_ratio": 0.9949748743718593,
+      "RED_delivery": 1.0,
+      "YELLOW_delivery": 1.0,
+      "GREEN_delivery": 0.984375,
+      "RED_p50_s": 90.57508145154111,
+      "GREEN_p50_s": 114.55419744285427,
+      "RED_p95_s": 926.5502639594432,
+      "max_hops": 9,
+      "worst_duty": 0.009846328888888896,
+      "vanished": 1,
+      "dropped": 0,
+      "tx": {
+        "DATA": 2256,
+        "ACK": 1589,
+        "ADV": 1197,
+        "QUERY": 229
+      },
+      "airtime_s": {
+        "DATA": 836.27,
+        "ACK": 393.77,
+        "ADV": 296.63,
+        "QUERY": 47.37
+      }
+    }
+  ],
+  "scale_summary": {
+    "10": {
+      "delivery": 1.0,
+      "RED_p50_s": 3.5275,
+      "GREEN_p50_s": 2.0101,
+      "max_hops": 3
+    },
+    "25": {
+      "delivery": 1.0,
+      "RED_p50_s": 2.983,
+      "GREEN_p50_s": 1.4015,
+      "max_hops": 4
+    },
+    "50": {
+      "delivery": 1.0,
+      "RED_p50_s": 2.02,
+      "GREEN_p50_s": 2.02,
+      "max_hops": 5
+    },
+    "100": {
+      "delivery": 1.0,
+      "RED_p50_s": 5.5758,
+      "GREEN_p50_s": 5.7849,
+      "max_hops": 8
+    },
+    "200": {
+      "delivery": 0.9832,
+      "RED_p50_s": 90.7413,
+      "GREEN_p50_s": 299.5676,
+      "max_hops": 12
+    }
+  },
+  "delivery_by_hops": {
+    "1": {
+      "delivered": 1.0,
+      "reports": 119
+    },
+    "2": {
+      "delivered": 0.9943,
+      "reports": 176
+    },
+    "3": {
+      "delivered": 0.9903,
+      "reports": 206
+    },
+    "4": {
+      "delivered": 0.9953,
+      "reports": 211
+    },
+    "5": {
+      "delivered": 0.9864,
+      "reports": 147
+    },
+    "6": {
+      "delivered": 0.9845,
+      "reports": 129
+    },
+    "7": {
+      "delivered": 1.0,
+      "reports": 96
+    },
+    "8": {
+      "delivered": 0.975,
+      "reports": 40
+    },
+    "9": {
+      "delivered": 1.0,
+      "reports": 13
+    },
+    "10": {
+      "delivered": 1.0,
+      "reports": 1
+    },
+    "11": {
+      "delivered": 1.0,
+      "reports": 1
+    },
+    "12": {
+      "delivered": 0.0,
+      "reports": 1
+    }
+  },
+  "worst_duty_any_node": 0.009884444444444444,
+  "priority_vs_fifo": {
+    "priority": {
+      "delivery": 0.9675,
+      "RED_p50_s": 771.7265,
+      "YELLOW_p50_s": 2634.5683,
+      "GREEN_p50_s": 4022.8682,
+      "RED_p95_s": 2166.7635,
+      "YELLOW_p95_s": 4395.2861,
+      "GREEN_p95_s": 6205.0387
+    },
+    "fifo": {
+      "delivery": 0.9899,
+      "RED_p50_s": 1810.7343,
+      "YELLOW_p50_s": 1935.4951,
+      "GREEN_p50_s": 1920.416,
+      "RED_p95_s": 4983.6921,
+      "YELLOW_p95_s": 5055.6179,
+      "GREEN_p95_s": 4933.0307
+    }
+  },
+  "ablation": {
+    "free text + FIFO": {
+      "delivery": 0.9461,
+      "RED_delivery": 0.9333,
+      "RED_p50_s": 4704.3948,
+      "RED_p95_s": 11216.9157,
+      "GREEN_p50_s": 5340.9609,
+      "data_airtime_s": 2264.2
+    },
+    "16-byte frame + FIFO": {
+      "delivery": 0.9899,
+      "RED_delivery": 0.9851,
+      "RED_p50_s": 1810.7343,
+      "RED_p95_s": 4983.6921,
+      "GREEN_p50_s": 1920.416,
+      "data_airtime_s": 831.7
+    },
+    "16-byte frame + priority": {
+      "delivery": 0.9675,
+      "RED_delivery": 0.9922,
+      "RED_p50_s": 771.7265,
+      "RED_p95_s": 2166.7635,
+      "GREEN_p50_s": 4022.8682,
+      "data_airtime_s": 807.5
+    }
+  },
+  "resilience": {
+    "no failures": {
+      "delivery": 1.0,
+      "RED_delivery": 1.0
+    },
+    "10 busiest relays fail at 20 min": {
+      "delivery": 0.975,
+      "RED_delivery": 0.9738
+    }
+  },
+  "store_carry_forward": {
+    "victim": 9,
+    "relays_offline_until_s": 1800,
+    "created_s": 60,
+    "delivered_s": 1804.2,
+    "hops": 3,
+    "contacts": 0
+  }
+}

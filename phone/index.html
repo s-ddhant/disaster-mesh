@@ -10,6 +10,9 @@
   body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #111; color: #eee; }
   h1 { font-size: 22px; margin: 4px 0 16px; }
   label { display: block; margin: 14px 0 6px; font-weight: 600; }
+  textarea { width: 100%; padding: 12px; font-size: 17px; border-radius: 8px; border: 1px solid #444; background: #1e1e1e; color: #eee; }
+  .small { flex: 1; padding: 12px; font-size: 16px; font-weight: 700; border: 0; border-radius: 8px; background: #2f6fde; color: #fff; }
+  .small:disabled { background: #555; }
   select, input { width: 100%; padding: 12px; font-size: 17px; border-radius: 8px; border: 1px solid #444; background: #1e1e1e; color: #eee; }
   .row { display: flex; gap: 8px; }
   #send { width: 100%; margin-top: 22px; padding: 18px; font-size: 22px; font-weight: 800; border: 0; border-radius: 10px; background: #d32f2f; color: #fff; }
@@ -23,6 +26,14 @@
 </head>
 <body>
 <h1>Send a distress report</h1>
+
+<label for="story">Describe what happened (type or speak, English or Hindi)</label>
+<textarea id="story" rows="3" placeholder="e.g. my leg is broken, can't move, we are 3 people"></textarea>
+<div class="row" style="margin-top:8px">
+  <button class="small" id="understand" disabled>Fill the form from my words</button>
+  <button class="small" id="speak" disabled>Speak</button>
+</div>
+<div class="box" id="ai">Loading the on-phone language model...</div>
 
 <label for="injury">What is wrong?</label>
 <select id="injury"></select>
@@ -52,7 +63,8 @@
 <button id="send" disabled>SEND SOS</button>
 <div class="box" id="result">Nothing sent yet.</div>
 
-<script src="frame.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="frame.js?v=3"></script>
+<script src="nlp.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 var FIELDS = ["injury", "mobility", "people", "hazard", "needs"];
 var DEMO_LOCATION = { lat: 30.4165, lon: 77.968 };
 var codebook = null;
+var nlpModel = null;
+var aiResult = null;
 
 function $(id) { return document.getElementById(id); }
 
@@ -34,10 +36,68 @@ function currentChoice() {
   return msg;
 }
 
+function sameAsAi(c) {
+  if (!aiResult) return false;
+  for (var i = 0; i < FIELDS.length; i++) if (c[FIELDS[i]] !== aiResult[FIELDS[i]]) return false;
+  return true;
+}
+
+function decidePriority(c) {
+  if (sameAsAi(c)) return { priority: aiResult.priority, confidence: aiResult.confidence, source: "ai" };
+  var t = triage(c.injury, c.mobility, codebook.injury_priority);
+  return { priority: t.priority, confidence: t.confidence, source: "rule" };
+}
+
 function updatePreview() {
   var c = currentChoice();
-  var label = codebook.priority[triage(c.injury, c.mobility, codebook.injury_priority).priority];
-  $("preview").innerHTML = 'This report will be sent as <span class="tag ' + label + '">' + label + "</span>";
+  var d = decidePriority(c);
+  var label = codebook.priority[d.priority];
+  var how = d.source === "ai"
+    ? " (AI triage, confidence " + d.confidence + "/15" + (aiResult.promoted ? ", raised one level because the AI was unsure" : "") + ")"
+    : " (rule from the menus)";
+  $("preview").innerHTML = 'This report will be sent as <span class="tag ' + label + '">' + label + "</span>" + how;
+}
+
+function understandText() {
+  var text = $("story").value.trim();
+  if (!nlpModel || !text) return;
+  var t0 = Date.now();
+  var out = nlpUnderstand(nlpModel, text);
+  aiResult = out;
+  for (var i = 0; i < FIELDS.length; i++) $(FIELDS[i]).value = String(out[FIELDS[i]]);
+  $("ai").textContent = out.known_words
+    ? "Filled the form on this phone in " + (Date.now() - t0) + " ms. Check the menus below and correct anything wrong."
+    : "Could not recognise those words - please use the menus below.";
+  updatePreview();
+}
+
+function setupSpeech() {
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Rec) { $("speak").textContent = "Speech not supported"; return; }
+  $("speak").disabled = false;
+  $("speak").addEventListener("click", function () {
+    var rec = new Rec();
+    rec.lang = /[\u0900-\u097f]/.test($("story").value) ? "hi-IN" : "en-IN";
+    rec.interimResults = false;
+    $("speak").textContent = "Listening...";
+    rec.onresult = function (e) {
+      $("story").value = ($("story").value + " " + e.results[0][0].transcript).trim();
+      understandText();
+    };
+    rec.onend = function () { $("speak").textContent = "Speak"; };
+    rec.onerror = function (e) { $("ai").textContent = "Speech failed (" + e.error + "). Please type instead."; };
+    rec.start();
+  });
+}
+
+function loadModel() {
+  fetch("model.json").then(function (res) { return res.json(); }).then(function (m) {
+    nlpModel = nlpPrepare(m);
+    $("understand").disabled = false;
+    $("ai").textContent = "Language model ready. It runs on this phone - your words are never sent, only the 16-byte code.";
+  }).catch(function () {
+    $("ai").textContent = "Language model unavailable - use the menus below.";
+  });
 }
 
 function getLocation() {
@@ -66,7 +126,7 @@ function toHex(frame) {
 
 function send() {
   var msg = currentChoice();
-  var t = triage(msg.injury, msg.mobility, codebook.injury_priority);
+  var t = decidePriority(msg);
   var now = new Date();
   msg.device = deviceId;
   msg.seq = nextSeq();
@@ -118,6 +178,9 @@ function init() {
       $(FIELDS[i]).addEventListener("change", updatePreview);
     }
     $("send").addEventListener("click", send);
+    $("understand").addEventListener("click", understandText);
+    setupSpeech();
+    loadModel();
     $("send").disabled = false;
     updatePreview();
     getLocation();

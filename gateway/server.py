@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from gateway.incidents import assign, cluster, load_teams
 from gateway.store import Store
 from protocol import codebook as cb
 from protocol.codebook import INJURY, PRIORITY
@@ -67,6 +68,13 @@ def victims_geojson():
             for m in store.queue()
         ],
     }
+
+
+@app.get("/incidents")
+def incidents():
+    found = cluster(store.queue())
+    teams = load_teams()
+    return {"incidents": found, "teams": teams, "assignments": assign(found, teams)}
 
 
 @app.get("/dashboard")

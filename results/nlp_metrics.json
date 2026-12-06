@@ -1,0 +1,520 @@
+{
+  "threshold": 8,
+  "train_seconds": 40.3,
+  "model_kb": 3205.0,
+  "vocab_size": 6000,
+  "python_ms_per_message": 8.27,
+  "median_text_bytes": 105.0,
+  "median_handwritten_bytes": 70.0,
+  "sizes": {
+    "train": 8000,
+    "val": 2000,
+    "test": 2000,
+    "final_train": 10000,
+    "final_val": 2000,
+    "handwritten": 40
+  },
+  "stress": {
+    "threshold": 0,
+    "seen_phrasings": {
+      "n": 2000,
+      "injury_macro_f1": 0.9935580347077657,
+      "injury_accuracy": 0.9935,
+      "injury_majority_accuracy": 0.072,
+      "mobility_macro_f1": 0.9985100218138514,
+      "mobility_accuracy": 0.9985,
+      "mobility_majority_accuracy": 0.306,
+      "people_macro_f1": 0.9768640826568931,
+      "people_accuracy": 0.984,
+      "people_majority_accuracy": 0.2255,
+      "hazard_macro_f1": 0.9960023620475178,
+      "hazard_accuracy": 0.9965,
+      "hazard_majority_accuracy": 0.448,
+      "needs_macro_f1": 0.9975232185344917,
+      "needs_accuracy": 0.997,
+      "needs_majority_accuracy": 0.3635,
+      "cue_macro_f1": 0.9988895506091963,
+      "cue_accuracy": 0.999,
+      "cue_majority_accuracy": 0.606,
+      "slot_accuracy": 0.9939,
+      "exact_match": 0.9705,
+      "triage_model": {
+        "accuracy": 0.98,
+        "macro_f1": 0.9751744436227017,
+        "under_triage_red": 0.01910828025477707,
+        "under_triage_any": 0.0155,
+        "over_triage_any": 0.0045,
+        "over_triage_nonred": 0.012096774193548387,
+        "confusion": [
+          [
+            1232,
+            17,
+            7
+          ],
+          [
+            8,
+            451,
+            7
+          ],
+          [
+            0,
+            1,
+            277
+          ]
+        ]
+      },
+      "triage_failsafe": {
+        "accuracy": 0.98,
+        "macro_f1": 0.9751744436227017,
+        "under_triage_red": 0.01910828025477707,
+        "under_triage_any": 0.0155,
+        "over_triage_any": 0.0045,
+        "over_triage_nonred": 0.012096774193548387,
+        "confusion": [
+          [
+            1232,
+            17,
+            7
+          ],
+          [
+            8,
+            451,
+            7
+          ],
+          [
+            0,
+            1,
+            277
+          ]
+        ]
+      },
+      "triage_rule_on_extracted": {
+        "accuracy": 0.8025,
+        "macro_f1": 0.7460740993056877,
+        "under_triage_red": 0.12818471337579618,
+        "under_triage_any": 0.082,
+        "over_triage_any": 0.1155,
+        "over_triage_nonred": 0.31048387096774194,
+        "confusion": [
+          [
+            1095,
+            113,
+            48
+          ],
+          [
+            129,
+            334,
+            3
+          ],
+          [
+            0,
+            102,
+            176
+          ]
+        ]
+      },
+      "triage_rule_on_true_fields": {
+        "accuracy": 0.8075,
+        "macro_f1": 0.752905504412479,
+        "under_triage_red": 0.12579617834394904,
+        "under_triage_any": 0.079,
+        "over_triage_any": 0.1135,
+        "over_triage_nonred": 0.30510752688172044,
+        "confusion": [
+          [
+            1098,
+            109,
+            49
+          ],
+          [
+            127,
+            339,
+            0
+          ],
+          [
+            0,
+            100,
+            178
+          ]
+        ]
+      },
+      "promoted": 0.0,
+      "ece": 0.262266712375
+    },
+    "unseen_phrasings": {
+      "n": 2000,
+      "injury_macro_f1": 0.6329969741621606,
+      "injury_accuracy": 0.6345,
+      "injury_majority_accuracy": 0.0705,
+      "mobility_macro_f1": 0.7450178941398751,
+      "mobility_accuracy": 0.767,
+      "mobility_majority_accuracy": 0.2965,
+      "people_macro_f1": 0.738995216559628,
+      "people_accuracy": 0.729,
+      "people_majority_accuracy": 0.2295,
+      "hazard_macro_f1": 0.5887605706814247,
+      "hazard_accuracy": 0.701,
+      "hazard_majority_accuracy": 0.45,
+      "needs_macro_f1": 0.6509706847579118,
+      "needs_accuracy": 0.728,
+      "needs_majority_accuracy": 0.3675,
+      "cue_macro_f1": 0.418165158995014,
+      "cue_accuracy": 0.657,
+      "cue_majority_accuracy": 0.62,
+      "slot_accuracy": 0.7119,
+      "exact_match": 0.1895,
+      "triage_model": {
+        "accuracy": 0.6975,
+        "macro_f1": 0.6073414898891606,
+        "under_triage_red": 0.20882584712371946,
+        "under_triage_any": 0.1805,
+        "over_triage_any": 0.122,
+        "over_triage_nonred": 0.3337893296853625,
+        "confusion": [
+          [
+            1004,
+            115,
+            150
+          ],
+          [
+            140,
+            238,
+            96
+          ],
+          [
+            50,
+            54,
+            153
+          ]
+        ]
+      },
+      "triage_failsafe": {
+        "accuracy": 0.6975,
+        "macro_f1": 0.6073414898891606,
+        "under_triage_red": 0.20882584712371946,
+        "under_triage_any": 0.1805,
+        "over_triage_any": 0.122,
+        "over_triage_nonred": 0.3337893296853625,
+        "confusion": [
+          [
+            1004,
+            115,
+            150
+          ],
+          [
+            140,
+            238,
+            96
+          ],
+          [
+            50,
+            54,
+            153
+          ]
+        ]
+      },
+      "triage_rule_on_extracted": {
+        "accuracy": 0.731,
+        "macro_f1": 0.5975860955132407,
+        "under_triage_red": 0.09850275807722617,
+        "under_triage_any": 0.0755,
+        "over_triage_any": 0.1935,
+        "over_triage_nonred": 0.5294117647058824,
+        "confusion": [
+          [
+            1144,
+            61,
+            64
+          ],
+          [
+            219,
+            229,
+            26
+          ],
+          [
+            90,
+            78,
+            89
+          ]
+        ]
+      },
+      "triage_rule_on_true_fields": {
+        "accuracy": 0.822,
+        "macro_f1": 0.7668607505751529,
+        "under_triage_red": 0.11189913317572892,
+        "under_triage_any": 0.071,
+        "over_triage_any": 0.107,
+        "over_triage_nonred": 0.292749658002736,
+        "confusion": [
+          [
+            1127,
+            101,
+            41
+          ],
+          [
+            123,
+            351,
+            0
+          ],
+          [
+            0,
+            91,
+            166
+          ]
+        ]
+      },
+      "promoted": 0.0,
+      "ece": 0.08839525850000005
+    }
+  },
+  "final_val": {
+    "n": 2000,
+    "injury_macro_f1": 0.9915176435310071,
+    "injury_accuracy": 0.991,
+    "injury_majority_accuracy": 0.07,
+    "mobility_macro_f1": 0.9981205046928818,
+    "mobility_accuracy": 0.998,
+    "mobility_majority_accuracy": 0.295,
+    "people_macro_f1": 0.9722628366884565,
+    "people_accuracy": 0.9825,
+    "people_majority_accuracy": 0.222,
+    "hazard_macro_f1": 0.9939376198642451,
+    "hazard_accuracy": 0.995,
+    "hazard_majority_accuracy": 0.426,
+    "needs_macro_f1": 0.9953296747630154,
+    "needs_accuracy": 0.995,
+    "needs_majority_accuracy": 0.3815,
+    "cue_macro_f1": 0.9978175351365163,
+    "cue_accuracy": 0.998,
+    "cue_majority_accuracy": 0.593,
+    "slot_accuracy": 0.9923,
+    "exact_match": 0.962,
+    "triage_model": {
+      "accuracy": 0.9795,
+      "macro_f1": 0.9753641418260424,
+      "under_triage_red": 0.02652733118971061,
+      "under_triage_any": 0.019,
+      "over_triage_any": 0.0015,
+      "over_triage_nonred": 0.003968253968253968,
+      "confusion": [
+        [
+          1211,
+          24,
+          9
+        ],
+        [
+          2,
+          485,
+          5
+        ],
+        [
+          0,
+          1,
+          263
+        ]
+      ]
+    },
+    "triage_failsafe": {
+      "accuracy": 0.972,
+      "macro_f1": 0.9704176898780595,
+      "under_triage_red": 0.018488745980707395,
+      "under_triage_any": 0.0125,
+      "over_triage_any": 0.0155,
+      "over_triage_nonred": 0.041005291005291,
+      "confusion": [
+        [
+          1221,
+          18,
+          5
+        ],
+        [
+          30,
+          460,
+          2
+        ],
+        [
+          0,
+          1,
+          263
+        ]
+      ]
+    },
+    "triage_rule_on_extracted": {
+      "accuracy": 0.792,
+      "macro_f1": 0.7403604775917413,
+      "under_triage_red": 0.13745980707395497,
+      "under_triage_any": 0.086,
+      "over_triage_any": 0.122,
+      "over_triage_nonred": 0.32275132275132273,
+      "confusion": [
+        [
+          1073,
+          126,
+          45
+        ],
+        [
+          147,
+          344,
+          1
+        ],
+        [
+          1,
+          96,
+          167
+        ]
+      ]
+    },
+    "triage_rule_on_true_fields": {
+      "accuracy": 0.797,
+      "macro_f1": 0.7466820921078415,
+      "under_triage_red": 0.13263665594855306,
+      "under_triage_any": 0.0825,
+      "over_triage_any": 0.1205,
+      "over_triage_nonred": 0.3187830687830688,
+      "confusion": [
+        [
+          1079,
+          122,
+          43
+        ],
+        [
+          146,
+          346,
+          0
+        ],
+        [
+          0,
+          95,
+          169
+        ]
+      ]
+    },
+    "promoted": 0.0225,
+    "ece": 0.25334825575
+  },
+  "handwritten": {
+    "n": 40,
+    "injury_macro_f1": 0.9177083333333333,
+    "injury_accuracy": 0.9,
+    "injury_majority_accuracy": 0.25,
+    "mobility_macro_f1": 0.794017094017094,
+    "mobility_accuracy": 0.925,
+    "mobility_majority_accuracy": 0.825,
+    "people_macro_f1": 0.5743347338935574,
+    "people_accuracy": 0.875,
+    "people_majority_accuracy": 0.65,
+    "hazard_macro_f1": 0.9001536098310293,
+    "hazard_accuracy": 0.95,
+    "hazard_majority_accuracy": 0.8,
+    "needs_macro_f1": 0.915266106442577,
+    "needs_accuracy": 0.925,
+    "needs_majority_accuracy": 0.625,
+    "cue_macro_f1": 1.0,
+    "cue_accuracy": 1.0,
+    "cue_majority_accuracy": 0.85,
+    "slot_accuracy": 0.915,
+    "exact_match": 0.625,
+    "triage_model": {
+      "accuracy": 0.9,
+      "macro_f1": 0.896031746031746,
+      "under_triage_red": 0.0,
+      "under_triage_any": 0.025,
+      "over_triage_any": 0.075,
+      "over_triage_nonred": 0.125,
+      "confusion": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          2,
+          9,
+          1
+        ],
+        [
+          1,
+          0,
+          11
+        ]
+      ]
+    },
+    "triage_failsafe": {
+      "accuracy": 0.85,
+      "macro_f1": 0.8428801472279733,
+      "under_triage_red": 0.0,
+      "under_triage_any": 0.0,
+      "over_triage_any": 0.15,
+      "over_triage_nonred": 0.25,
+      "confusion": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          3,
+          9,
+          0
+        ],
+        [
+          1,
+          2,
+          9
+        ]
+      ]
+    },
+    "triage_rule_on_extracted": {
+      "accuracy": 0.825,
+      "macro_f1": 0.8200956937799043,
+      "under_triage_red": 0.0,
+      "under_triage_any": 0.0,
+      "over_triage_any": 0.175,
+      "over_triage_nonred": 0.2916666666666667,
+      "confusion": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          3,
+          9,
+          0
+        ],
+        [
+          3,
+          1,
+          8
+        ]
+      ]
+    },
+    "triage_rule_on_true_fields": {
+      "accuracy": 0.95,
+      "macro_f1": 0.9500891265597148,
+      "under_triage_red": 0.0,
+      "under_triage_any": 0.0,
+      "over_triage_any": 0.05,
+      "over_triage_nonred": 0.08333333333333333,
+      "confusion": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          2,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "promoted": 0.1,
+    "ece": 0.20846041875
+  }
+}

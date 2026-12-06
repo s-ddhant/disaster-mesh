@@ -17,6 +17,8 @@
   .hex { font-family: ui-monospace, monospace; font-size: 12px; color: #8ab4f8; }
   .muted { color: #888; font-size: 13px; }
   .empty { padding: 40px; text-align: center; color: #777; }
+  h2 { font-size: 16px; margin: 18px 24px 6px; color: #ccc; }
+  #plan td { border-bottom: 1px solid #2a2a2a; }
 </style>
 </head>
 <body>
@@ -24,6 +26,12 @@
   <h1>Rescue Center: incoming distress frames</h1>
   <span id="count">waiting...</span>
 </header>
+<h2>Incidents and recommended team assignment</h2>
+<table id="plan">
+  <thead><tr><th>Incident</th><th>Reports</th><th>People reported</th><th>Location</th><th>Recommended team</th><th>Walk time</th></tr></thead>
+  <tbody id="incidents"></tbody>
+</table>
+<h2>All reports (RED first, then oldest)</h2>
 <table>
   <thead><tr><th>Priority</th><th>Report</th><th>Location</th><th>From</th><th>Sent (local)</th><th>Raw 16-byte frame</th></tr></thead>
   <tbody id="rows"></tbody>
@@ -72,8 +80,39 @@ async function refresh() {
     document.getElementById("count").textContent = "gateway unreachable";
   }
 }
+async function refreshIncidents() {
+  try {
+    const res = await fetch("/incidents");
+    const data = await res.json();
+    const byIncident = {};
+    for (const a of data.assignments) byIncident[a.incident] = a;
+    const body = document.getElementById("incidents");
+    body.replaceChildren();
+    for (const inc of data.incidents) {
+      const tr = document.createElement("tr");
+      const p = document.createElement("td");
+      const tag = document.createElement("span");
+      tag.className = "tag " + inc.priority_label;
+      tag.textContent = inc.priority_label + " #" + inc.id;
+      p.appendChild(tag);
+      const a = byIncident[inc.id];
+      tr.append(
+        p,
+        cell(inc.reports + " from device(s) " + inc.devices.join(", ")),
+        cell(inc.people.join(" + "), "muted"),
+        cell(inc.lat.toFixed(5) + ", " + inc.lon.toFixed(5), "muted"),
+        cell(a ? a.team : "no team free - waiting"),
+        cell(a ? a.minutes + " min" : "-", "muted"),
+      );
+      body.appendChild(tr);
+    }
+  } catch (e) {}
+}
+
 refresh();
+refreshIncidents();
 setInterval(refresh, 2000);
+setInterval(refreshIncidents, 2000);
 </script>
 </body>
 </html>
